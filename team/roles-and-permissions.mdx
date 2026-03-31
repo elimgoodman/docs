@@ -1,0 +1,120 @@
+---
+title: "Roles & Permissions"
+description: "Understand team owner and manager roles in Tuple."
+---
+
+Tuple has three roles: **Owner**, **Manager**, and **Member**. Owners and Managers can administer the team; Members are regular users without administrative access.
+
+<Note>
+  Tuple supports only one Team Owner per team, but you can add an unlimited number of Team Managers.
+</Note>
+
+## Permissions by role
+
+| Permission | Owner | Manager | Member |
+|---|:---:|:---:|:---:|
+| Add / remove users from team | ✓ | ✓ | — |
+| Manage team settings | ✓ | ✓ | — |
+| Promote members to Team Manager | ✓ | ✓ | — |
+| Export team usage report | ✓ | ✓ | — |
+| Manage billing and payment | ✓ | — | — |
+| Transfer team ownership | ✓ | — | — |
+
+---
+
+## Managing roles
+
+You can promote members and transfer ownership from the [Team Management page](https://production.tuple.app/team_management).
+
+### Promote a member to Manager
+
+1. Go to the [Team Management page](https://production.tuple.app/team_management).
+2. Find the member you want to promote.
+3. Click the three-dot menu next to their name and select **Make Team Manager**.
+
+### Transfer ownership
+
+Only the current Team Owner can transfer ownership to another user.
+
+1. Go to the [Team Management page](https://production.tuple.app/team_management).
+2. Find the member you want to make the new Owner.
+3. Click the three-dot menu next to their name and select **Transfer Ownership**.
+
+---
+
+## Team usage report
+
+Any Team Owner or Team Manager can export usage data for the team.
+
+### Download a CSV user report
+
+1. Go to the [Team Management page](https://production.tuple.app/team_management) as a Team Owner or Manager.
+2. Click **Download user report (CSV)**.
+
+The CSV includes:
+
+| Column | Description |
+|---|---|
+| Email | The user's email address |
+| Name | The user's display name |
+| Last pairing session date | The last date and time the user participated in a Tuple call |
+| Account created date | When the user joined the team (or was added via SCIM) |
+| Role | "Team Manager" or "Team Owner" if the user holds that role |
+
+### Download a JSON usage report
+
+1. Go to the [Team Management page](https://production.tuple.app/team_management) as a Team Owner or Manager.
+2. Click **Download usage report (JSON)**.
+
+The JSON report includes all non-deleted team members and call records going back **six months**. It follows this schema:
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "team_members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "user_id": { "type": "integer" },
+          "name": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "last_sign_in": { "type": ["string", "null"], "format": "date-time" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "last_call_at": { "type": ["string", "null"], "format": "date-time" }
+        },
+        "required": ["user_id", "name", "email", "created_at"]
+      }
+    },
+    "calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "call_id": { "type": "string", "format": "uuid" },
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "user_id": { "type": "integer" },
+                "name": { "type": "string" },
+                "email": { "type": "string", "format": "email" },
+                "duration_minutes": { "type": "integer", "minimum": 0 }
+              },
+              "required": ["user_id", "name", "email", "duration_minutes"]
+            }
+          },
+          "duration_minutes": { "type": "integer", "minimum": 0 },
+          "started_at": { "type": "string", "format": "date-time" },
+          "ended_at": { "type": "string", "format": "date-time" }
+        },
+        "required": ["call_id", "participants", "duration_minutes", "started_at", "ended_at"]
+      }
+    }
+  },
+  "required": ["team_members", "calls"]
+}
+```

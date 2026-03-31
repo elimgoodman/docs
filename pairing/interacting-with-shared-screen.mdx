@@ -1,0 +1,144 @@
+---
+title: "Interacting with a Shared Screen"
+description: "Use Tuple's tools to control, annotate, and interact with a shared screen."
+---
+
+When someone on your call is sharing their screen, a toolbar appears at the top of the viewing window. Use it to understand who's on the call and to interact with the shared screen.
+
+<Note>
+  In fullscreen mode, move your cursor to the top of the screen to reveal the toolbar. Fullscreen requires the **Displays have separate Spaces** setting to be enabled in **System Settings → Desktop & Dock**.
+</Note>
+
+<Tabs>
+  <Tab title="macOS">
+
+## Participant display
+
+The top-left of the viewing window shows everyone on the call, whose screen you're currently viewing, and who has control of the mouse and keyboard. When a participant has control, their avatar shows a **colored ring**.
+
+From the participant display you can:
+
+- Click the **+** icon to add more people to the call directly or by copying a call link.
+- Click any participant's avatar to request that they share their screen or webcam, or to remove them from the call.
+
+## Shared screen tools
+
+<AccordionGroup>
+  <Accordion title="Remote control">
+    Forwards all of your mouse and keyboard input to the host machine. The only exception is Command-Tab, which you can configure separately in Settings (see below).
+  </Accordion>
+
+  <Accordion title="Paint">
+    Draw on the shared screen. All participants can see your drawing. By default, drawings fade automatically after a few seconds — you can change this in Settings. Hold **Shift** while drawing to create a straight line.
+
+    If you're the person sharing your screen, you can also enable Paint mode via a configurable hotkey in Preferences, or by clicking the icon in the menu bar. Press the hotkey again, press **Esc**, or click the Tuple icon in the menu bar to exit Paint mode.
+  </Accordion>
+
+  <Accordion title="Highlight click">
+    Creates a pulsing indicator on the host's screen for a few seconds when you click. Use this to draw your pair's attention to something without taking control.
+  </Accordion>
+
+  <Accordion title="Text annotation">
+    Places a text field anywhere on the shared screen so you can type a note directly onto it.
+  </Accordion>
+
+  <Accordion title="Reactions">
+    Send emoji reactions or full-screen animations to the rest of the call. Available reactions include 🔥, ❤️, 👍, 🤯, 👏, 🤔, confetti, ship it, table flip, and "this is fine".
+  </Accordion>
+
+  <Accordion title="Zoom tool">
+    Zoom in and pan around the shared screen. The zoom tool is only shown when the shared screen resolution is higher than your own display resolution.
+
+    **Zooming**
+
+    | Action | Result |
+    |---|---|
+    | Left click | Zoom in |
+    | Option + left click or right click | Zoom out |
+    | Double click | Zoom all the way in |
+    | Double click (already zoomed in) | Zoom all the way out |
+    | Pinch on trackpad | Zoom in / out |
+    | Cmd + scroll wheel or two-finger scroll | Zoom in / out |
+    | Zoom buttons (lower-right corner) | Zoom in / out |
+
+    **Panning** (after zooming in)
+
+    | Action | Result |
+    |---|---|
+    | Space + click and drag | Pan (cursor changes to a hand) |
+    | Scroll wheel | Pan up / down |
+    | Two-finger swipe on trackpad | Pan |
+    | Hold scroll wheel (middle click) | Pan |
+
+    **Universal keyboard shortcuts** (work with any tool except remote control)
+
+    | Shortcut | Action |
+    |---|---|
+    | Cmd + `+` | Zoom in |
+    | Cmd + `-` | Zoom out |
+    | Cmd + `0` | Match native resolution |
+    | Cmd + `9` | Fit shared screen to window |
+
+    These commands also appear in the **View** menu in the menu bar.
+
+    **Zooming while using other tools**
+
+    When the paint, highlight click, or text annotation tool is active, hold **Cmd** and use the same click, scroll, and pinch gestures to zoom and pan without switching tools.
+  </Accordion>
+
+  <Accordion title="Send link">
+    Send a URL to your pair. The link opens automatically in their browser. The call initiator can disable this in their Preferences.
+  </Accordion>
+</AccordionGroup>
+
+## A/V controls
+
+The viewing window includes controls to toggle your microphone and webcam, switch your active audio or camera device, and start sharing your own screen — all without leaving the shared screen view.
+
+## Settings
+
+Click the settings icon in the toolbar to adjust these options:
+
+- **Stream resolution:** higher resolution gives a sharper image; lower resolution reduces latency. The initial value is set by the call initiator but you can adjust it during the call.
+- **Paint persistence:** choose between drawings that fade after 2 seconds or drawings that persist until you right-click to clear them.
+- **Forward Command-Tab:** toggle whether Command-Tab is sent to the host machine or handled locally.
+
+</Tab>
+  <Tab title="Windows">
+
+## Toolbar overview
+
+When viewing a shared screen on Windows, the guest toolbar at the top of the viewing window gives you access to mouse modes, paint, text annotation, keyboard modes, reactions, and stream resolution.
+
+## Mouse modes
+
+| Mode | Behavior |
+|---|---|
+| **Remote control** | Your mouse interacts directly with the shared screen. |
+| **Highlight click** | Clicks create a pulsing indicator on the host's screen for a few seconds, without taking control. |
+
+## Paint mode
+
+Click and drag to draw on the shared screen. Drawings fade automatically after a few seconds.
+
+## Text annotation
+
+Place a text field anywhere on the shared screen and type a note.
+
+## Keyboard modes
+
+| Mode | Behavior |
+|---|---|
+| **No keyboard** | Your keystrokes stay local and are never sent to the host. Useful when you're switching between the shared screen and your own work. |
+| **Keyboard** | All keystrokes are forwarded to the host machine. Note: Tuple does not translate modifier keys between Windows and macOS. To trigger a macOS Command-key shortcut from Windows, use the Windows key (⊞) instead. |
+
+## Reactions
+
+Send emoji reactions (🔥, ❤️, 👍, 🤯, 👏, 🤔) or full-screen animations (confetti, ship it, table flip, "this is fine").
+
+## Stream resolution
+
+Higher resolution gives a sharper image; lower resolution reduces latency. The initial value is set by the call initiator but you can adjust it during the call.
+
+  </Tab>
+</Tabs>

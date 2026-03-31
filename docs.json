@@ -1,0 +1,72 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Tuple",
+  "theme": "almond",
+  "favicon": "https://media.brand.dev/8919859d-fb6b-4e6b-b16d-9f758eedc3fb.png",
+  "colors": {
+    "primary": "#6d52ed",
+    "light": "#bca4fc"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/tuple-app"
+    }
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "index",
+          "getting-started/installation",
+          "getting-started/supported-platforms"
+        ]
+      },
+      {
+        "group": "Pairing",
+        "pages": [
+          "pairing/sharing-your-screen",
+          "pairing/interacting-with-shared-screen",
+          "pairing/rooms",
+          "pairing/audio-and-webcam",
+          "pairing/guest-users",
+          "pairing/call-features"
+        ]
+      },
+      {
+        "group": "Account",
+        "pages": [
+          "account/profile-and-settings",
+          "account/integrations",
+          "account/call-history"
+        ]
+      },
+      {
+        "group": "Team Management",
+        "pages": [
+          "team/inviting-and-removing-users",
+          "team/roles-and-permissions",
+          "team/billing",
+          "team/single-sign-on"
+        ]
+      },
+      {
+        "group": "Preferences",
+        "pages": [
+          "preferences/macos",
+          "preferences/windows"
+        ]
+      },
+      {
+        "group": "Troubleshooting",
+        "pages": [
+          "troubleshooting/connectivity",
+          "troubleshooting/audio-issues",
+          "troubleshooting/performance",
+          "troubleshooting/common-issues"
+        ]
+      }
+    ]
+  }
+}

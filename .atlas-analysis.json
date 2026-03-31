@@ -1,0 +1,88 @@
+{
+  "projectType": "saas",
+  "projectName": "Tuple",
+  "projectDescription": "Tuple is a pair programming app for macOS and Windows that lets developers share screens, remotely control each other's machines, and collaborate in real time.",
+  "theme": "almond",
+  "primaryColor": "#6d52ed",
+  "lightColor": "#bca4fc",
+  "darkColor": null,
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "getting-started/installation",
+          "getting-started/supported-platforms"
+        ]
+      },
+      {
+        "group": "Pairing",
+        "pages": [
+          "pairing/sharing-your-screen",
+          "pairing/interacting-with-shared-screen",
+          "pairing/rooms",
+          "pairing/audio-and-webcam",
+          "pairing/guest-users",
+          "pairing/call-features"
+        ]
+      },
+      {
+        "group": "Account",
+        "pages": [
+          "account/profile-and-settings",
+          "account/integrations",
+          "account/call-history"
+        ]
+      },
+      {
+        "group": "Team Management",
+        "pages": [
+          "team/inviting-and-removing-users",
+          "team/roles-and-permissions",
+          "team/billing",
+          "team/single-sign-on"
+        ]
+      },
+      {
+        "group": "Preferences",
+        "pages": [
+          "preferences/macos",
+          "preferences/windows"
+        ]
+      },
+      {
+        "group": "Troubleshooting",
+        "pages": [
+          "troubleshooting/connectivity",
+          "troubleshooting/audio-issues",
+          "troubleshooting/performance",
+          "troubleshooting/common-issues"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Screen sharing with partial screen selection",
+    "Remote control of a pair's machine",
+    "Collaborative drawing and annotation tools",
+    "Rooms for persistent team calls",
+    "App Veil to hide private windows during pairing",
+    "Clipboard sharing between machines",
+    "Webcam sharing with self-view",
+    "Guest users for external collaborators and interviews",
+    "Integrations with Slack, Google Calendar, Apple Calendar, and Spotlight",
+    "Single Sign-On (SSO) support via Okta, OneLogin, and Google Workspace",
+    "Custom Lifecycle Triggers for automation",
+    "Team usage reports and call history"
+  ],
+  "publicApiSurface": [
+    "Slack /tuple command",
+    "Google Calendar integration",
+    "Apple Calendar integration",
+    "Spotlight integration (macOS 26+)",
+    "Custom Triggers (lifecycle hooks for call events)",
+    "SSO via SAML (Okta, OneLogin, Google Workspace)",
+    "Guest invite links",
+    "Call links / Room links"
+  ]
+}

@@ -1,0 +1,96 @@
+---
+title: "Single Sign-On"
+description: "Configure SSO for your Tuple team using SAML via Okta, OneLogin, or Google Workspace."
+---
+
+## Overview
+
+<Note>
+  SAML-based Single Sign-On is available on the **Standard** and **Enterprise** plans. Google and Microsoft OAuth sign-in are available on all plans.
+</Note>
+
+Tuple supports multiple authentication providers. Team owners can require a specific provider — Google, Microsoft, or SAML SSO — for all team members. If no required provider is set, each user can choose how they authenticate.
+
+You can configure the required authentication provider in the [team settings tab](https://production.tuple.app/team_management#settings).
+
+---
+
+## SAML SSO setup
+
+To set up SAML-based SSO for your team, follow the general setup guide at [tuple.app/sso_setup](https://tuple.app/sso_setup). Provider-specific guides are also available.
+
+<CardGroup cols={2}>
+  <Card title="Okta" icon="lock" href="https://tuple.app/sso_okta">
+    Step-by-step guide for configuring Tuple SSO with Okta.
+  </Card>
+  <Card title="OneLogin" icon="lock" href="https://tuple.app/sso_one_login">
+    Step-by-step guide for configuring Tuple SSO with OneLogin.
+  </Card>
+  <Card title="Google Workspace" icon="google" href="https://tuple.app/sso_google">
+    Step-by-step guide for configuring Tuple SSO with Google Workspace.
+  </Card>
+  <Card title="General SSO Setup" icon="key" href="https://tuple.app/sso_setup">
+    Provider-agnostic SAML configuration reference for Tuple.
+  </Card>
+</CardGroup>
+
+If you need additional help, contact [support@tuple.app](mailto:support@tuple.app).
+
+---
+
+## Sign in with Google
+
+All Tuple plans support Google OAuth sign-in — you don't need SSO enabled to use it.
+
+Team owners can make Google the required authentication method for the team from the [team settings tab](https://production.tuple.app/team_management#settings).
+
+**Frequently asked questions**
+
+<AccordionGroup>
+  <Accordion title="What happens if I try to transfer a user into a team that requires Google auth, but they haven't used it?">
+    The transfer request will be blocked. The user must first set up Google authentication before they can join a team that requires it.
+  </Accordion>
+  <Accordion title="What happens to users who signed up with email/password when Google auth is made required?">
+    They'll see an error message when they next try to log in, prompting them to sign in with Google instead. Existing sessions are not ended.
+  </Accordion>
+  <Accordion title="What happens when a team switches away from required Google auth?">
+    Affected users will see an error message prompting them to sign in with email and password. If they don't have a password set, they'll need to go through the reset password flow. Existing sessions are not ended.
+  </Accordion>
+  <Accordion title="If a team has auto-join enabled, what happens if a new user doesn't meet the Google auth requirement?">
+    The user will be prevented from joining the team.
+  </Accordion>
+  <Accordion title="Can users sign in with Google if their email address is unverified?">
+    No. Users must have a verified email address on their Google account.
+  </Accordion>
+  <Accordion title="If I change my email address in Tuple, does that break my Google sign-in link?">
+    No. Changing your Tuple email address does not automatically update or break the link to your Google account. For example, if you signed up via Google as `first@tuple.app` and then change your Tuple email to `second@tuple.app`, you can still sign in via the Google account `first@tuple.app`. To remove your Google connection entirely, visit [Google's third-party connections page](https://myaccount.google.com/connections).
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Sign in with Microsoft
+
+All Tuple plans also support Microsoft OAuth sign-in.
+
+Team owners can make Microsoft the required authentication method for the team from the [team settings tab](https://production.tuple.app/team_management#settings).
+
+**Frequently asked questions**
+
+<AccordionGroup>
+  <Accordion title="What happens if I try to transfer a user into a team that requires Microsoft auth, but they haven't used it?">
+    The transfer request will be blocked.
+  </Accordion>
+  <Accordion title="What happens to users who signed up with email/password when Microsoft auth is made required?">
+    They'll see an error message when they next try to log in, prompting them to sign in with Microsoft instead. Existing sessions are not ended.
+  </Accordion>
+  <Accordion title="What happens when a team switches away from required Microsoft auth?">
+    Affected users will see an error message prompting them to sign in with email and password. If they don't have a password set, they'll need to go through the reset password flow. Existing sessions are not ended.
+  </Accordion>
+  <Accordion title="If a team has auto-join enabled, what happens if a new user doesn't meet the Microsoft auth requirement?">
+    The user will be prevented from joining the team.
+  </Accordion>
+  <Accordion title="If I change my email address in Tuple, does that break my Microsoft sign-in link?">
+    No. Changing your Tuple email address does not automatically update or break the link to your Microsoft account. For example, if you signed up via Microsoft as `first@tuple.app` and then change your Tuple email to `second@tuple.app`, you can still sign in via the Microsoft account `first@tuple.app`.
+  </Accordion>
+</AccordionGroup>

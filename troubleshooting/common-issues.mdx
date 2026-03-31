@@ -1,0 +1,141 @@
+---
+title: "Common Issues"
+description: "Fix crashes, notification problems, and other common Tuple issues."
+---
+
+<Tip>
+  Many issues are fixed by updating to the latest version of Tuple. Click your avatar in the contacts window and select **Check for updates** before working through any troubleshooting steps.
+</Tip>
+
+<AccordionGroup>
+  <Accordion title="Tuple is crashing during use">
+    <Steps>
+      <Step title="Update Tuple">
+        Confirm you're running the latest version. Click your avatar and select **Check for updates**.
+      </Step>
+      <Step title="Restart your computer">
+        A restart can resolve issues with macOS system services that have entered a bad state unrelated to Tuple.
+      </Step>
+      <Step title="Send your preferences file to support">
+        If restarting doesn't help, make a copy of the file at the path below and email it to [support@tuple.app](mailto:support@tuple.app):
+
+        ```
+        ~/Library/Preferences/app.tuple.app.plist
+        ```
+      </Step>
+      <Step title="Send Console logs to support">
+        Open the **Console** app, click **Start Streaming**, then reproduce the crash. Select all logs in the Console window and send them to [support@tuple.app](mailto:support@tuple.app).
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Tuple won't open">
+    <Steps>
+      <Step title="Update Tuple">
+        If you can access the app file, right-click the Tuple icon in Finder, select **Get Info**, and check the version. Download the latest version from [tuple.app](https://tuple.app) if yours is outdated.
+      </Step>
+      <Step title="Restart your computer">
+        A restart can resolve issues with macOS system services that have entered a bad state unrelated to Tuple.
+      </Step>
+      <Step title="Send your preferences file to support">
+        Make a copy of the file below and send it to [support@tuple.app](mailto:support@tuple.app):
+
+        ```
+        ~/Library/Preferences/app.tuple.app.plist
+        ```
+      </Step>
+      <Step title="Reset Tuple's preferences">
+        Run the following command in Terminal, then try opening Tuple again:
+
+        ```bash
+        defaults delete app.tuple.app
+        ```
+      </Step>
+      <Step title="Send Console logs to support">
+        If the issue persists, open the **Console** app, attempt to open Tuple, and send the Console output to [support@tuple.app](mailto:support@tuple.app).
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Tuple is beach balling (spinning wheel)">
+    <Steps>
+      <Step title="Update Tuple">
+        Confirm you're running the latest version. Click your avatar and select **Check for updates**.
+      </Step>
+      <Step title="Restart your computer">
+        A restart can resolve issues with macOS system services that have entered a bad state unrelated to Tuple.
+      </Step>
+      <Step title="Send a process sample to support">
+        If restarting doesn't help, open **Activity Monitor** while the beach ball is visible, double-click the **Tuple** process, click **Sample** in the bottom left, and send the output to [support@tuple.app](mailto:support@tuple.app).
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Not receiving notifications">
+    If Tuple notifications aren't appearing, check your system notification settings.
+
+    <Steps>
+      <Step title="Open notification settings for Tuple">
+        Go to **System Settings > Notifications > Tuple** and confirm that notifications are enabled. The recommended configuration allows banners or alerts, and shows notifications in the notification center.
+      </Step>
+      <Step title="Enable notifications when mirroring">
+        Scroll to the bottom of Tuple's notification settings and make sure **Allow notifications when mirroring** is enabled. This setting must be on to receive notifications while screen sharing.
+      </Step>
+      <Step title="Check Do Not Disturb and Focus modes">
+        Go to **System Settings > Focus** and verify that your active Focus mode is not blocking Tuple notifications. You can add Tuple as an allowed app in any Focus profile.
+      </Step>
+    </Steps>
+
+    <Note>
+      These steps apply to macOS. On Windows, check **Settings > System > Notifications** and confirm that Tuple is allowed to send notifications.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Tuple keeps launching at login">
+    You can disable launch at login in Tuple's preferences. If Tuple continues to launch after disabling that setting, something else on your machine may be starting it.
+
+    <Steps>
+      <Step title="Check Login Items">
+        Go to **System Settings > General > Login Items** and remove Tuple from the list if it appears there. Check this for all user accounts on the machine.
+      </Step>
+      <Step title="Check launchctl">
+        Open Terminal and run:
+
+        ```bash
+        launchctl list | grep -i tuple
+        ```
+
+        If Tuple appears in the output, remove it with:
+
+        ```bash
+        launchctl remove app.tuple.app-LaunchAtLoginHelper
+        ```
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Sending feedback or bug reports">
+    There are two ways to send feedback to the Tuple team.
+
+    **From within the app:** Click the caret (chevron) to the right of your avatar at the top of the Tuple contacts window, then select **Send Feedback** from the dropdown menu.
+
+    **After a call:** At the end of each call, Tuple shows a feedback form where you can rate call quality and add a message. Once you select a quality level, a text area appears for additional details. If you've disabled this popup, you can re-enable it in Tuple's preferences.
+
+    **By email:** Reach the support team directly at [support@tuple.app](mailto:support@tuple.app). Include your macOS or Windows version, Tuple version, and a description of the issue. Attach any relevant logs, screenshots, or process samples.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Still need help?
+
+If you've worked through the steps above and the issue isn't resolved, the Tuple support team is here to help.
+
+- **Email:** [support@tuple.app](mailto:support@tuple.app)
+- **In-app:** Click the caret next to your avatar and select **Send Feedback** to send a report directly from Tuple—this automatically includes diagnostic information about your session.
+
+When contacting support, it helps to include:
+- Your Tuple version (click your avatar > **About Tuple**)
+- Your operating system and version
+- Steps to reproduce the issue
+- Any logs, screenshots, or process samples you've collected

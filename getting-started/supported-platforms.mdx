@@ -1,0 +1,41 @@
+---
+title: "Supported Platforms"
+description: "macOS and Windows versions supported by Tuple."
+---
+
+## macOS
+
+Tuple fully supports the two most recent versions of macOS. Here is how support is tiered:
+
+| Tier | Definition |
+|------|------------|
+| **Supported** | Latest two macOS versions. All bugs are fixed. |
+| **Deprecated** | Third most recent version. Bugs specific to this version are not fixed. |
+| **Unsupported** | Older versions. No updates, may break without notice, and may not run Tuple at all. |
+
+### Current macOS support
+
+| Version | Status |
+|---------|--------|
+| macOS 26 (Tahoe) | **Supported** |
+| macOS 15 (Sequoia) | **Supported** |
+| macOS 14 (Sonoma) | **Deprecated** |
+| macOS 13 and lower | **Unsupported** |
+
+<Warning>
+  Unsupported versions of macOS will not receive updates and may stop working with Tuple at any time. Upgrade to macOS 15 or later for a fully supported experience.
+</Warning>
+
+### Apple Silicon
+
+Tuple fully supports Apple Silicon (M-series chips) on all supported macOS versions.
+
+## Windows
+
+<Note>
+  Tuple for Windows is currently in public beta. You may encounter rough edges, and some features available on macOS may not yet be available on Windows.
+</Note>
+
+Tuple supports **Windows 10** and **Windows 11** on `x86_64`.
+
+Windows `Arm64` builds are not officially supported. The provided `x86_64` build may run under emulation, but certain features might not work as expected — use it at your own risk.

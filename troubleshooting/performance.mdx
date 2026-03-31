@@ -1,0 +1,104 @@
+---
+title: "Performance"
+description: "Reduce latency, fix high CPU usage, and improve Tuple's performance."
+---
+
+Performance issues in Tuple are most often caused by network congestion, high CPU load, or insufficient disk space. Work through the relevant section below.
+
+<AccordionGroup>
+  <Accordion title="Reducing latency">
+    Lag and latency during Tuple calls are most often caused by strained internet connections. Try these steps to improve call quality:
+
+    1. **Lower your stream or webcam resolution.** Reducing resolution decreases the number of bits being sent and can relieve local network congestion. You can adjust stream resolution and webcam resolution in Tuple's preferences.
+
+    2. **Use a wired ethernet connection.** WiFi introduces packet loss, especially when you're far from the access point or competing with nearby networks on the same channel. A wired connection reduces packet loss significantly. If you must use WiFi, move closer to the access point. You may also be able to switch your router to a less congested channel.
+
+    3. **Plug your computer into power.** MacBooks can throttle CPU performance when running on battery. Keeping your machine plugged in ensures Tuple has full processing headroom during a call.
+
+    4. **Share screen or webcam—not both.** Sharing both simultaneously doubles the outbound bandwidth used. Disable one to reduce congestion.
+
+    5. **Lower your system display resolution before the call.** If your guest has a much smaller screen than you, sending a high-resolution stream means they'll receive tiny, unreadable text. Reducing your system resolution lowers the pixel count in the stream without sacrificing readability on their end.
+
+    **Eliminate competing bandwidth consumers**
+
+    Other programs or devices on your network can consume bandwidth during your call. Use the **Network** tab in Activity Monitor to identify what's using bandwidth on your machine. Check your router's admin interface for a view of all devices on the network.
+
+    Common culprits: automated cloud backups, software update downloads, streaming video on other devices.
+
+    **Using Tuple with a VPN**
+
+    VPNs can introduce latency depending on how they route traffic. See the [Connectivity](/troubleshooting/connectivity) guide for VPN-specific troubleshooting steps.
+
+    **Testing your connection accurately**
+
+    Standard speed tests measure upload and download speed serially. During a Tuple call, you upload and download simultaneously, which some connections handle poorly even when the speed test looks fine.
+
+    <Tabs>
+      <Tab title="macOS">
+        On macOS Monterey or later, use the built-in `networkQuality` command-line tool to test upload and download in parallel:
+
+        ```bash
+        networkQuality
+        ```
+
+        This gives a more accurate picture of your connection quality under real call conditions.
+      </Tab>
+      <Tab title="Windows">
+        Use a parallel connection speed test (such as [fast.com](https://fast.com) with advanced settings enabled) to measure simultaneous upload and download performance.
+      </Tab>
+    </Tabs>
+
+    <Note>
+      Tuple uses peer-to-peer connections rather than routing calls through a central server. This means call quality depends on the network path between you and your pair, which may differ from the path used by tools like Zoom.
+    </Note>
+  </Accordion>
+
+  <Accordion title="High CPU usage">
+    If Tuple is consistently using more CPU than expected:
+
+    <Steps>
+      <Step title="Quit and restart Tuple">
+        Close Tuple completely and reopen it. Many transient CPU spikes resolve on restart.
+      </Step>
+      <Step title="Restart your computer">
+        A restart can fix issues with macOS system services that have entered a bad state independently of Tuple.
+      </Step>
+      <Step title="Send diagnostic information to support">
+        If high CPU usage continues after restarting, gather the following and send it to [support@tuple.app](mailto:support@tuple.app):
+
+        - Open **Activity Monitor**, filter by "Tuple", switch to the **Memory** tab, and take a screenshot showing all 3–4 Tuple-related entries.
+        - In Activity Monitor, double-click the **Tuple** process, click **Sample** in the bottom left, and save the output.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Minimum disk space requirements">
+    Tuple requires at least **32 GB of free disk space** to operate correctly.
+
+    Without enough free space, screen sharing sessions may terminate unexpectedly. If this happens, you may also need to restart your computer before Tuple will work again.
+
+    **Why does Tuple need so much disk space?**
+
+    On macOS, Tuple uses ScreenCaptureKit to capture your screen. This API operates in a separate system process (`replayd`) that shares memory with Tuple and writes cache files to disk. If `replayd` runs out of disk space while writing its cache, it terminates its connection to Tuple—causing screen sharing to stop.
+
+    macOS may also continue showing screen recording as active even after Tuple has been terminated (this is more pronounced on macOS 14). When Tuple detects this error, it attempts to restart `replayd` automatically. If it cannot, it will prompt you to restart your machine.
+
+    <Warning>
+      If screen sharing stops unexpectedly, check your available disk space first. Freeing up space to meet the 32 GB minimum and then restarting your computer is the most reliable fix.
+    </Warning>
+
+    Tuple does not record your screen or write any files to disk itself—this behavior is entirely within macOS internals.
+  </Accordion>
+
+  <Accordion title="Keeping Tuple up to date">
+    Running the latest version of Tuple ensures you have the most recent performance improvements, bug fixes, and compatibility updates.
+
+    **Updating when prompted:** If you start a call on an outdated version, Tuple will prompt you to upgrade with a one-click process.
+
+    **Checking for updates manually:** Click your avatar in the top-right of Tuple's contacts window and select **Check for updates**. Your current version is displayed next to this option.
+
+    **Enabling automatic updates:** When upgrading, you can opt into automatic updates. Future updates will install silently in the background.
+
+    **Finding your version without opening Tuple:** Right-click the Tuple application icon in Finder, select **Get Info**, and look for the **Version** field.
+  </Accordion>
+</AccordionGroup>

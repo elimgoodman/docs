@@ -1,0 +1,197 @@
+---
+title: "Call Features"
+description: "Clipboard sharing, App Veil, status, and other features available during a call."
+---
+
+## Clipboard sharing
+
+Tuple lets you copy and paste text between computers during a call. Each person keeps their own independent clipboard — data is encrypted end-to-end.
+
+**When you're viewing a shared screen, you can:**
+
+- Copy text on your computer, move your cursor into the Tuple window, and paste it on your pair's computer.
+- Select text on your pair's screen, copy it, and paste it on your own computer.
+- Copy and paste text on your pair's computer without affecting your own clipboard.
+- Copy and paste text on your own computer without affecting your pair's clipboard.
+
+**When you're the one sharing your screen:**
+
+- Your clipboard works normally, as if you weren't pairing.
+
+<Note>
+  Clipboard sharing requires the **Cmd Keys** keyboard setting to be enabled so that keystrokes are forwarded to the remote machine. Command keys are disabled by default to prevent accidentally triggering shortcuts on your pair's computer.
+
+  This feature only works when text is copied with Cmd+C. It does not work with clipboard actions triggered by JavaScript (for example, copy buttons on web pages).
+</Note>
+
+---
+
+## App Veil
+
+App Veil hides specified windows from your pair while you're sharing your screen, so private content stays private.
+
+**Hidden windows** are outlined with a **dashed orange border** to remind you they're not visible to your pair. When a window is revealed, its outline turns **purple** and shows a "Visible" label.
+
+**Default hidden apps:** Messages, Keychain Access, Telegram (if installed), and 1Password (if installed). You can configure which apps are hidden in **Tuple Settings**.
+
+App Veil also includes a **"Hide all notifications"** setting that suppresses system notifications while you're sharing.
+
+### Revealing a veiled window
+
+To temporarily show a veiled window to your pair:
+
+1. Click the **dropdown menu** at the bottom right of the veiled window.
+2. Select **Reveal This Window**.
+
+---
+
+## Your status
+
+Tuple shows your availability status automatically based on what you're doing:
+
+| Status | Indicator |
+|---|---|
+| Online and available | Green dot |
+| In a pairing session | Yellow dot |
+| Offline | Grey dot |
+
+Your status switches to offline automatically when you put your computer to sleep or when your display has been asleep for 5 minutes. There is no manual "away" status.
+
+---
+
+## Showing who you're pairing with
+
+By default, Tuple shows your pairing partner's name to teammates who know both you and your pair. If a teammate doesn't know your pair, they see an anonymized version instead.
+
+You can disable this behavior in **Preferences** if you prefer to keep your pairing partner private.
+
+---
+
+## Joining a call via link
+
+Instead of calling a contact directly, you can start or join a call via a URL. Call links are useful for scheduled meetings or inviting someone via Slack or email.
+
+Your personal call link is in the **Link** tab of the Tuple app:
+
+- **Copy call link** — copies the link to your clipboard.
+- **Join call and copy link** — starts your call and copies the link so you can share it.
+- **Generate new call link** — creates a fresh link (your old link stops working).
+
+When someone joins via your link, you'll get a notification to approve them. Tuple supports up to **10 participants** per call.
+
+When you join someone else's link, you're added to the call pending the owner's approval.
+
+---
+
+## Call knocking
+
+If a teammate is already in a pairing session and you want to join, you'll see a **yellow icon** next to their avatar and a description of who they're pairing with.
+
+Click the **Join** icon next to their name to send a knock. The participants in the call receive a pop-up asking whether to let you in.
+
+---
+
+## Requesting a share
+
+While on a call, you can ask another participant to start sharing their screen or webcam. Click their avatar in the participant display and choose the request option. They'll receive a nudge notification prompting them to share.
+
+---
+
+## Adding more participants
+
+Anyone in a call can add more people — up to **10 participants** total.
+
+<Steps>
+  <Step title="Open the add participant view">
+    Click **Add another participant** in the call controls.
+  </Step>
+  <Step title="Add the person">
+    Click **Add** next to the person you want to invite.
+  </Step>
+</Steps>
+
+You can also add participants by clicking the **+** icon in the participant display at the top of the shared screen window, or by copying and sharing your call link.
+
+---
+
+## Recording and streaming
+
+<AccordionGroup>
+  <Accordion title="Recording your session">
+    Tuple does not have built-in screen recording. To record a pairing session, use one of these tools:
+
+    **Transcription tools**
+
+    - **[Superwhisper](https://superwhisper.com/documentation/meeting-notes)** — use Tuple's dedicated mode to summarize your session with speaker detection.
+    - **[Granola](https://www.granola.ai/)** — captures audio from your system and lets you ask questions about the call.
+    - **[Notion AI Meeting Notes](https://www.notion.com/help/ai-meeting-notes)** — captures and summarizes your session, stored alongside your other notes.
+
+    **Screen recording tools**
+
+    - **QuickTime** (macOS, free, pre-installed) — simple screen recording. Select your microphone input before recording to capture audio. Note: QuickTime can increase fan activity during long recordings.
+    - **ScreenFlow** — more advanced, supports multiple audio inputs. A free trial is available (recordings are watermarked without a license).
+
+    Always get consent from everyone in the session before recording.
+  </Accordion>
+
+  <Accordion title="Streaming with OBS">
+    Use [OBS](https://obsproject.com/) to stream your screen with the Tuple call active.
+
+    To capture audio from both you and your pair, use [Loopback](https://rogueamoeba.com/loopback/) to route both audio streams into OBS.
+
+    To show your own face in the stream, enable the persistent self-view in the webcam window.
+  </Accordion>
+
+  <Accordion title="Streaming with StreamYard">
+    <Steps>
+      <Step title="Set up StreamYard">
+        Create a stream in [StreamYard](https://streamyard.com/) and invite your pair to join it.
+      </Step>
+      <Step title="Start a Tuple call">
+        Once your pair is in StreamYard, call them in Tuple.
+      </Step>
+      <Step title="Configure audio and webcam">
+        In Tuple, both of you should turn off webcams and mute yourselves. In **Tuple audio settings**, turn off **Voice Boost** (macOS only — no change needed on Windows).
+      </Step>
+      <Step title="Share screens">
+        Either person can share their screen in Tuple so the other can annotate and control it. Share the same screen in StreamYard to show the session to your audience. Use the same sharer in both Tuple and StreamYard to minimize UI chrome.
+      </Step>
+      <Step title="Use StreamYard for audio and webcam">
+        Share your audio and webcam over StreamYard rather than Tuple.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Streaming with Riverside">
+    <Steps>
+      <Step title="Set up Riverside">
+        Create a recording studio in [Riverside](https://riverside.fm/) and invite your pair to join.
+      </Step>
+      <Step title="Start a Tuple call">
+        Once your pair is in Riverside, call them in Tuple.
+      </Step>
+      <Step title="Configure audio and webcam">
+        In Tuple, both of you should turn off webcams and mute yourselves. In **Tuple audio settings**, turn off **Voice Boost** (macOS only — no change needed on Windows).
+      </Step>
+      <Step title="Share screens">
+        Either person can share their screen in Tuple for annotation and control. Share the same screen in Riverside to show the session. Use the same sharer in both to minimize UI chrome.
+      </Step>
+      <Step title="Use Riverside for audio and webcam">
+        Share your audio and webcam over Riverside rather than Tuple.
+      </Step>
+    </Steps>
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Keyboard navigation
+
+Tuple supports keyboard shortcuts for navigating the app without a mouse.
+
+To view all available shortcuts:
+
+- Click your **avatar image** in the bottom left of the Tuple popover to open the Tuple menu, then select **Shortcuts**.
+- Or press **?** while the Tuple window is in focus, then select **Shortcuts**.
+
+Scroll through the shortcuts overview to see everything available.

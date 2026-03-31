@@ -1,0 +1,145 @@
+---
+title: "Audio & Webcam"
+description: "Configure audio devices, webcam sharing, and sound settings during a call."
+---
+
+## Sharing your webcam
+
+<Note>
+  Webcam sharing is currently available on macOS only.
+</Note>
+
+To share your webcam during a call, click the **Start Webcam** icon in the call controls. Tuple shows you a preview of your camera feed so you can check your lighting and framing before going live — your pair won't see this preview. Click **Start Sharing** when you're ready.
+
+When you aren't sharing, you can bring up the camera preview again from the dropdown in the call controls.
+
+### Webcam display modes
+
+Tuple has two modes for viewing participant webcams:
+
+**Coding mode** (default) — designed for pairing sessions where code is the primary focus:
+
+- The webcam window floats above all other windows.
+- Participants are laid out in a horizontal row or vertical column (toggle from the triple-dot menu).
+- UI controls are hidden until you hover the window.
+- The window resizes proportionally.
+
+**Conversation mode** — designed for sessions focused on discussion:
+
+- The webcam window behaves like a normal window and goes behind other windows when it loses focus.
+- Participants are displayed in a grid, giving each individual a larger view.
+
+To switch between modes, click the toggle button in the top-right corner of the webcam window.
+
+### Self-view
+
+To show or hide your own self-view, click the **menu in the top-right corner** of the webcam window and select **Show/Hide Self View**. This only affects what you see — it doesn't change whether others can see your webcam.
+
+In coding mode, you can choose between a **small** self-view (a minimized thumbnail in the bottom-right corner of the webcam window) or a **big** self-view (the same size as other participants).
+
+### Changing your camera during a call
+
+Select a different camera from the dropdown in the call controls. The change takes effect immediately.
+
+### Webcam effects
+
+Tuple supports virtual cameras as a webcam source. You can use tools like [Krisp.ai](https://krisp.ai/) or [OBS](https://obsproject.com/) to apply video backgrounds or effects.
+
+On Macs with Apple Silicon, you can use the built-in background blur:
+
+1. Open **Control Center** and select **Video effects**.
+2. Enable it for Tuple individually.
+3. Select **Portrait** mode to apply the blur.
+
+You can also toggle video effects from the webcam sharing indicator that appears in the menu bar.
+
+### Webcam resolution
+
+Set your webcam resolution in **Preferences → Webcam**. Higher resolution gives better quality; lower resolution helps on slower connections. Changes apply immediately to any active call.
+
+---
+
+## Audio device swapping
+
+<Tabs>
+  <Tab title="macOS">
+
+For most people, the simplest way to switch audio devices is to use **macOS System Settings → Sound** rather than Tuple's own preference dropdowns. You can get there quickly by **Option-clicking the speaker icon** in the menu bar.
+
+When you set an audio device in Tuple's Preferences, it overrides the macOS system default for Tuple — but your keyboard volume keys always control the system default device, not the Tuple-specific override. This can cause confusion if you've set different devices in each place.
+
+Tuple's in-app audio dropdowns are there for complex setups (for example, routing audio through [Krisp](https://krisp.ai/)). For everyday device switching, keep Tuple set to **System Default** and change devices through macOS instead.
+
+If you're in a call, click the **caret icon** next to the microphone mute button to open the quick sound preferences view and switch devices without leaving the call.
+
+Tuple enumerates all input options from multi-line audio interfaces, treating each line as a separate input device.
+
+  </Tab>
+  <Tab title="Windows">
+
+Switch your audio devices through Windows **Settings → Sound** or from the quick sound preferences view in the call controls. Click the **caret icon** next to the microphone mute button to open it without leaving the call.
+
+  </Tab>
+</Tabs>
+
+---
+
+## Troubleshooting audio
+
+If audio isn't working, try these steps in order:
+
+1. Make sure your audio devices are powered on and that any hardware volume controls are turned up.
+2. Open **System Settings → Sound** (macOS) or **Settings → Sound** (Windows), verify the correct devices are selected, and set Tuple to use **System Default**.
+3. Restart Tuple.
+
+---
+
+## Local audio recording (alpha)
+
+Tuple 2.4.0 includes the ability to record audio for all call participants locally to disk.
+
+<Note>
+  Local audio recording is currently in private alpha. [Email support](mailto:support@tuple.app) to request access.
+</Note>
+
+### Starting a recording
+
+Click the **Record audio** button in the call controls. All other participants receive a notification that recording has started, and a recording indicator appears in the participant list.
+
+### Recording files
+
+When recording stops, Tuple writes files to:
+
+```
+~/Library/Caches/app.tuple.app/CallArtifacts/<call_id>/<recording_start_timestamp>/
+```
+
+Each recording session directory contains:
+
+- **`<user_id>_<timestamp>.opus`** — one file per participant, using the [Opus audio codec](https://opus-codec.org/).
+- **`events.jsonl`** — a log of all call events (participants joining/leaving, media state changes, etc.), one JSON object per line.
+
+A new timestamped directory is created each time recording starts, so a single call can have multiple recording session directories.
+
+### Call recording events
+
+The `events.jsonl` file records the following event categories:
+
+| Category | Description |
+|---|---|
+| `recording_started` | Recording began |
+| `recording_ended` | Recording stopped |
+| `user_joined` | A participant joined the call |
+| `user_left` | A participant left the call |
+| `user_audio_started` | A participant started sending audio |
+| `user_audio_stopped` | A participant stopped sending audio |
+| `user_webcam_started` | A participant started their webcam |
+| `user_webcam_stopped` | A participant stopped their webcam |
+| `user_screen_sharing_started` | A participant started sharing their screen |
+| `user_screen_sharing_stopped` | A participant stopped sharing their screen |
+
+Each event has a `time` (ISO 8601 timestamp), `category`, `message`, and `user` (if applicable).
+
+### Automating with triggers
+
+A `call-recording-complete` trigger fires after files finish writing to disk — once per recording session. You can use this trigger to process recordings automatically. For an example, see the [transcription trigger](https://tuple.app/triggers/directory/transcribe-call) that transcribes audio and combines it with the events file.

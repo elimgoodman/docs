@@ -1,0 +1,105 @@
+---
+title: "Windows Preferences"
+description: "Configure Tuple's settings on Windows: audio, network, App Veil, and general options."
+---
+
+<Note>
+Tuple for Windows is currently in public beta.
+</Note>
+
+To open your preferences, click your avatar at the bottom left of the Tuple popover and select **Settings** from the dropdown. You can also use the keyboard shortcut **ctrl+,**.
+
+<AccordionGroup>
+
+<Accordion title="General">
+
+## Appearance
+
+Choose **Light** or **Dark** mode for the Tuple interface.
+
+## Show who I'm pairing with
+
+When selected, people who know both you and your pair can see the call participants in their contact list.
+
+## Persistent Drawings
+
+When selected, drawings made with the paint mouse mode stay on screen until you right-click.
+
+## Launch at login
+
+When selected, Tuple automatically launches when you log in to Windows.
+
+</Accordion>
+
+<Accordion title="Audio">
+
+## Input/Output Device
+
+Select the microphone and speaker you want Tuple to use, or leave both set to **System Default**.
+
+<Note>
+Using System Default is recommended. Most OS-level audio controls only affect the system default devices — overriding them here can cause unexpected behavior.
+</Note>
+
+If your pairing setup uses different devices than your everyday ones, or if you want to route audio through a third-party app like [Krisp](https://krisp.ai/), you can set devices manually — just be aware that Windows system audio controls won't follow your custom selection.
+
+## Start muted
+
+When enabled, Tuple joins every call with your microphone muted. This is useful if you use a separate audio tool for your pairing sessions.
+
+## Legacy Audio Engine
+
+Tuple for Windows uses a custom audio subsystem by default. If you experience audio issues, you can switch to the older legacy audio subsystem here.
+
+<Warning>
+Only enable the Legacy Audio Engine if you're experiencing problems with the default audio subsystem. Contact [support@tuple.app](mailto:support@tuple.app) if you run into audio issues.
+</Warning>
+
+</Accordion>
+
+<Accordion title="Network">
+
+The Network tab provides options to work around connectivity issues on restrictive or problematic networks.
+
+## Force TURN
+
+When enabled, Tuple routes all call traffic through a [TURN relay server](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT) instead of attempting a direct peer-to-peer connection. Enable this if your network has known P2P connectivity problems.
+
+## Force Media Server
+
+When enabled, Tuple uses a media server for screen sharing instead of a direct connection. This is also useful on networks with known P2P issues.
+
+</Accordion>
+
+<Accordion title="App Veil">
+
+App Veil lets you hide specific applications from your pair while you share your screen. The veiled app appears blacked out to everyone else on the call, while you continue to see it normally on your own screen.
+
+## Adding an app to App Veil
+
+<Steps>
+  <Step title="Open the App Veil tab">
+    Open **Settings** (ctrl+,) and select the **App Veil** tab.
+  </Step>
+  <Step title="Open the app picker">
+    Click the **Add...** button to see a list of running applications on your machine.
+  </Step>
+  <Step title="Add the app">
+    Click **Add** next to any application you want to veil. It will appear in your App Veil list.
+  </Step>
+</Steps>
+
+## Temporarily disabling a veil
+
+If you need to briefly reveal a veiled app to your pair, toggle it off in the main App Veil settings view. Toggle it back on to re-enable the veil.
+
+## What each side sees
+
+When a veiled app is visible on your screen during a session:
+
+- **You** see the application normally.
+- **Your pair** sees a black rectangle in place of the application window.
+
+</Accordion>
+
+</AccordionGroup>

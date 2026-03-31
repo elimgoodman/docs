@@ -1,0 +1,90 @@
+---
+title: "Integrations"
+description: "Connect Tuple with Slack, Google Calendar, Apple Calendar, Spotlight, and more."
+---
+
+Tuple integrates with the tools you already use to make jumping on calls faster. Manage all of your integration preferences at [production.tuple.app/profile#integrations](https://production.tuple.app/profile#integrations).
+
+<CardGroup cols={2}>
+  <Card title="Slack" icon="slack" href="https://tuple.app/slack">
+    Add a `/tuple` slash command to your Slack workspace to start or join calls without leaving Slack.
+  </Card>
+  <Card title="Google Calendar" icon="google" href="https://tuple.app/gcal">
+    Add Tuple call URLs directly to Google Calendar events when scheduling a meeting.
+  </Card>
+  <Card title="Apple Calendar" icon="apple" href="https://tuple.app/ical">
+    Add Tuple call URLs to Apple Calendar events on macOS. Enabled by default.
+  </Card>
+  <Card title="Spotlight" icon="magnifying-glass" href="/preferences/macos">
+    On macOS 26 and later, use Spotlight to start calls or join rooms instantly.
+  </Card>
+  <Card title="Custom Triggers" icon="bolt" href="https://tuple.app/triggers">
+    Run your own code in response to call lifecycle events like starting or joining a call.
+  </Card>
+</CardGroup>
+
+---
+
+## Slack
+
+The Slack integration adds a `/tuple` slash command to your workspace, letting you start or join a Tuple call directly from any Slack channel or DM.
+
+To set it up, visit [tuple.app/slack](https://tuple.app/slack) and follow the installation steps.
+
+---
+
+## Google Calendar
+
+The Google Calendar integration lets you insert a Tuple call URL into any Google Calendar event when you're scheduling a meeting.
+
+To enable it, visit [tuple.app/gcal](https://tuple.app/gcal) and connect your Google account.
+
+---
+
+## Apple Calendar
+
+The Apple Calendar integration adds Tuple call URLs to your events on macOS. It is enabled by default — no extra setup is required.
+
+To learn more or configure the integration, visit [tuple.app/ical](https://tuple.app/ical).
+
+---
+
+## Spotlight (macOS 26+)
+
+On macOS 26 and later, Tuple registers with Spotlight so you can start calls or join rooms without opening the Tuple app.
+
+<Note>
+  The Spotlight integration is on by default. If you want to disable it, open Tuple **Preferences → Integrations** and toggle it off.
+</Note>
+
+For full setup details, open Tuple **Preferences → Integrations** and look for the Spotlight section.
+
+---
+
+## Custom Triggers
+
+Triggers let you run your own scripts or code in response to Tuple call lifecycle events, such as when a call starts or when you join a call. Use them to automate workflows — for example, updating your Slack status, starting a timer, or logging sessions.
+
+Visit [tuple.app/triggers](https://tuple.app/triggers) for documentation and examples.
+
+<Note>
+  Triggers are configured in **Preferences → Triggers** in the macOS app. Full documentation and examples are available at [tuple.app/triggers](https://tuple.app/triggers).
+</Note>
+
+---
+
+## Managing integrations in the macOS app
+
+You can enable and disable integrations directly from within the Tuple macOS app without visiting the web.
+
+<Steps>
+  <Step title="Open Preferences">
+    Click your avatar at the bottom left of the Tuple popover and select **Settings**, or press **⌘ ,**.
+  </Step>
+  <Step title="Select the Integrations tab">
+    Click the **Integrations** tab in the Preferences window.
+  </Step>
+  <Step title="Enable or disable integrations">
+    Toggle the Slack and Google Calendar integrations on or off. Apple Calendar is enabled by default. On macOS 26 or later, you'll also see an option to disable the Spotlight integration.
+  </Step>
+</Steps>

@@ -1,0 +1,82 @@
+---
+title: "Audio Issues"
+description: "Troubleshoot microphone, speaker, and audio quality problems in Tuple."
+---
+
+If audio isn't working during a Tuple call, start with the two most common causes below, then work through the specific issue that matches your situation.
+
+<AccordionGroup>
+  <Accordion title="Check for conflicting audio settings">
+    Tuple lets you select which audio input and output devices to use during a call. If another application has taken exclusive control of your microphone or speakers, or if the wrong device is selected, audio may not work correctly.
+
+    Review your audio device settings in Tuple's preferences and make sure the correct input and output devices are selected. If you recently connected or disconnected a headset, Bluetooth device, or USB audio interface, Tuple may still be pointed at the old device.
+
+    For more detail, see the [Audio &amp; Webcam](/pairing/audio-and-webcam) guide.
+  </Accordion>
+
+  <Accordion title="Check for old or conflicting audio drivers and applications">
+    Outdated audio drivers or third-party audio applications (such as virtual audio devices, audio mixers, or meeting software running in the background) can interfere with Tuple's access to your microphone or speakers.
+
+    Try the following:
+
+    - Quit any other applications that use your microphone (other video calling apps, recording software, etc.) and retry the call.
+    - Check for updates to your audio drivers or any audio-related software you have installed.
+    - If you're using a virtual audio device (e.g., Loopback, BlackHole, VB-Cable), temporarily disable it to see if it's the source of the conflict.
+    - Restart Tuple after making any changes.
+
+    <Tabs>
+      <Tab title="macOS">
+        On macOS, you can use **Audio MIDI Setup** (found in `/Applications/Utilities/`) to inspect all audio devices currently visible to the system. Devices in an error state or devices from uninstalled applications sometimes persist here. Remove any that you no longer use.
+      </Tab>
+      <Tab title="Windows">
+        On Windows, open **Sound settings** from the System Tray or Settings app. Under **Input** and **Output**, verify that your preferred devices are set as default and that no other application has exclusive control. In **Device Manager**, check for any audio devices with a warning icon and update or reinstall their drivers.
+      </Tab>
+    </Tabs>
+  </Accordion>
+
+  <Accordion title="Microphone not working or your pair can't hear you">
+    If your pair cannot hear you, work through the following checks:
+
+    1. Confirm that your microphone is not muted in Tuple (check the microphone icon in the call toolbar).
+    2. Confirm that your microphone is not muted at the system level or on the physical device.
+    3. Check that Tuple has permission to access your microphone.
+
+    <Tabs>
+      <Tab title="macOS">
+        Go to **System Settings > Privacy & Security > Microphone** and make sure Tuple is listed and enabled.
+      </Tab>
+      <Tab title="Windows">
+        Go to **Settings > Privacy & Security > Microphone** and confirm that microphone access is on and that Tuple is allowed.
+      </Tab>
+    </Tabs>
+
+    4. In Tuple's preferences, open the audio settings and confirm the correct input device is selected.
+    5. Speak into your microphone and check whether the input level meter moves. If it does not, the issue is with device selection or the microphone hardware itself.
+    6. Restart Tuple and retry.
+  </Accordion>
+
+  <Accordion title="Can't hear your pair">
+    If you cannot hear the other person on the call:
+
+    1. Check that your speakers or headphones are not muted at the system level or on the physical device.
+    2. Check that system volume is turned up.
+    3. In Tuple's preferences, open the audio settings and confirm the correct output device is selected.
+    4. If you're using Bluetooth headphones, check that they are properly connected and that the system has selected them as the active output device.
+    5. Restart Tuple and retry.
+
+    <Note>
+      If your output device changed mid-call (for example, you plugged in headphones), you may need to switch the output device in Tuple's preferences or restart the call.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Echo or feedback">
+    Echo occurs when audio from your speakers is picked up by your microphone and sent back to the other person. To fix it:
+
+    - Use headphones instead of open speakers. This is the most reliable fix.
+    - Lower your speaker volume so the microphone does not pick it up.
+    - If you must use speakers, enable noise suppression or echo cancellation in your system audio settings if available.
+    - Check that only one audio input device is active at a time—having multiple inputs enabled simultaneously can cause feedback loops.
+  </Accordion>
+</AccordionGroup>
+
+If none of the above resolves your issue, contact [support@tuple.app](mailto:support@tuple.app) with a description of your audio setup (devices, macOS/Windows version, and any relevant software).

@@ -1,0 +1,48 @@
+---
+title: "Installation"
+description: "Download and install Tuple on macOS or Windows."
+---
+
+Download Tuple from [tuple.app/downloads](https://tuple.app/downloads/) and follow the steps below to get set up. Installation on macOS takes about two minutes; Windows is available as a public beta.
+
+<Tabs>
+  <Tab title="macOS">
+    <Steps>
+      <Step title="Download and open Tuple">
+        [Download the app](https://tuple.app/downloads/) and open the `.dmg` file. Drag Tuple to your **Applications** folder and launch it.
+      </Step>
+      <Step title="Grant permissions">
+        Tuple will prompt you to grant access to four system permissions. Click **Ask for Access** for each one — it will open the relevant **System Settings** pane where you can enable it:
+
+        - **Microphone** — required for audio during calls
+        - **Camera** — required for webcam during calls
+        - **Accessibility** — required for remote control
+        - **Screen Recording** — required for screen sharing
+      </Step>
+      <Step title="Sign in">
+        After granting permissions, Tuple will ask you to sign in through your web browser. Complete sign-in in the browser, then click **Open Tuple** in the dialog that appears to return to the app.
+      </Step>
+      <Step title="Look for the menu bar icon">
+        Once signed in, the Tuple icon appears in your menu bar. Click it to see your team and start a call.
+      </Step>
+    </Steps>
+
+    ## Troubleshooting permissions
+
+    macOS permissions can become misconfigured — for example, when setting up Tuple on a Mac restored from a backup.
+
+    <Note>
+      If Tuple is having trouble requesting or using permissions, run the following commands in Terminal to reset them, then restart Tuple:
+
+      ```bash
+      tccutil reset All app.tuple.app
+      defaults delete app.tuple.app
+      ```
+    </Note>
+  </Tab>
+  <Tab title="Windows">
+    Tuple for Windows is currently in public beta. [Download the app](https://tuple.app/downloads/) and run the installer to get started.
+
+    See [Supported Platforms](/getting-started/supported-platforms) for details on which Windows versions are supported.
+  </Tab>
+</Tabs>

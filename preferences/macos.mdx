@@ -1,0 +1,200 @@
+---
+title: "macOS Preferences"
+description: "Configure Tuple's settings on macOS: audio, video, hotkeys, screen share, integrations, and more."
+---
+
+To open your preferences, click your avatar at the bottom left of the Tuple popover and select **Settings** from the dropdown. You can also use the keyboard shortcut **cmd+,**.
+
+<AccordionGroup>
+
+<Accordion title="General">
+
+## Appearance
+
+Choose **Light**, **Dark**, or **System** to have Tuple match your macOS appearance setting.
+
+## Behavior
+
+**Launch Tuple at login**
+
+When enabled, Tuple automatically launches when you log into your computer after a restart or explicit logout. It will not launch if your computer is merely locked or asleep.
+
+<Tip>
+If you disable this setting but Tuple continues to launch at login, check **System Settings → General → Login Items** and remove Tuple from the list. You can also check for a lingering launch agent in Terminal:
+
+```bash
+launchctl list | grep -i tuple
+```
+
+If you see an entry, remove it with:
+
+```bash
+launchctl remove app.tuple.app-LaunchAtLoginHelper
+```
+</Tip>
+
+**Always show dock icon**
+
+When enabled, Tuple always has an icon in the Dock and the Cmd+Tab app switcher. When disabled, the icon only appears while you're on a call.
+
+**Enable call feedback popup**
+
+When enabled, Tuple shows a feedback form after you end a call.
+
+## Privacy
+
+**Show my friends who I'm pairing with**
+
+When selected, people who know both you and your pair can see the call participants in their contact list.
+
+**Report call statistics**
+
+When enabled, Tuple sends occasional snapshots of call metrics — such as frame rate and latency — to help improve call quality.
+
+</Accordion>
+
+<Accordion title="Audio">
+
+## Input/Output Device
+
+Select the microphone and speaker you want Tuple to use, or leave both set to **System Default**.
+
+<Note>
+Using System Default is recommended. Most OS-level controls (such as keyboard volume shortcuts) only affect the system default devices — overriding them here can cause unexpected behavior.
+</Note>
+
+If your pairing setup uses different devices than your everyday ones, or if you want to route audio through a third-party app like [Krisp](https://krisp.ai/), you can set devices manually — just be aware that macOS audio controls won't follow your custom selection.
+
+## Suppress my background noise
+
+Toggle this on to enable Tuple's built-in noise suppression, which filters out unwanted background sounds from your microphone.
+
+## Play ringtones
+
+When enabled, you hear a ringing sound for incoming calls, plus join and leave sounds as participants enter or exit calls and rooms. Disable this if you prefer to rely on the visual popup notification only.
+
+## Start muted
+
+When enabled, Tuple joins every call with your microphone muted. This is useful if you use a separate audio tool for your pairing sessions.
+
+</Accordion>
+
+<Accordion title="Webcam">
+
+## Preferred Device
+
+Choose which camera Tuple uses by default when you share your webcam.
+
+## Resolution
+
+Set the resolution for your outgoing webcam video:
+
+| Setting | Resolution |
+|---------|------------|
+| Low     | 160×120    |
+| Medium  | 320×240    |
+| High    | 640×480    |
+
+If you have a fast connection and want the best image quality, choose **High**. On a slower connection, choose **Low** or **Medium** to reduce latency.
+
+Changes to this setting take effect immediately on any current or future calls.
+
+## When in a call
+
+**Enable my webcam automatically**
+
+When enabled, Tuple automatically shares your webcam as soon as you join or start a call.
+
+**Show preview before sharing**
+
+When enabled, Tuple shows you a preview of your webcam and asks you to confirm before sharing it. When disabled, clicking **Share Webcam** shares your video immediately.
+
+</Accordion>
+
+<Accordion title="Hotkeys">
+
+The Hotkeys tab lets you assign custom keyboard shortcuts to Tuple actions. Click **Record Shortcut** next to any action and press the key combination you want to use.
+
+Scroll down in the tab to see the full list of available actions — there are more than fit on the initial screen.
+
+</Accordion>
+
+<Accordion title="Screen Share">
+
+## Viewing Resolution
+
+Controls the resolution used when someone else shares their screen with you. Changes take effect on your next call, not mid-session.
+
+- For fast-paced sessions with lots of typing and clicking, a lower resolution reduces latency.
+- For read-heavy sessions where visual quality matters more, a higher resolution gives a sharper image.
+
+## When Sharing My Screen
+
+**Outline Shared Region**
+
+When enabled, a purple border appears around the area of your screen that others can see.
+
+**Open links sent to my clipboard**
+
+By default, your pair can send a URL to your clipboard and have it open automatically in your browser. Disable this setting if you prefer URLs to be pasted to your clipboard only — you then open them manually.
+
+## Annotations
+
+**Persist until right click**
+
+When enabled, drawings made with the paint mouse mode stay on screen until you right-click. You can also toggle this behavior mid-call from the settings dropdown on the screen share window.
+
+## Participant Cursors
+
+**Always show other cursors**
+
+When enabled, you see all other participants' cursors at all times. When disabled, you only see them when a participant enters control mode.
+
+**Automatically show name labels**
+
+When enabled, name labels appear on participants' cursors whenever they join a call, take control, or start annotating. When disabled, labels only appear when you hover over a cursor.
+
+</Accordion>
+
+<Accordion title="Integrations">
+
+The Integrations tab lets you enable or disable Tuple's built-in integrations:
+
+- **Slack** — connect Tuple to your Slack workspace
+- **Google Calendar** — enable calendar integration for scheduling and joining calls
+- **Apple Calendar** — enabled by default
+- **Spotlight** — if you're on macOS 26 or later, you can disable the Spotlight integration from this pane
+
+For full details on how each integration works, see the [Integrations documentation](/account/integrations).
+
+</Accordion>
+
+<Accordion title="Triggers">
+
+Triggers let you run your own scripts or commands in response to Tuple call lifecycle events. Use them to automate anything that should happen when a pairing session starts, changes, or ends — for example, switching your Do Not Disturb status, opening a scratchpad, or logging session time.
+
+## Available events
+
+- **Starting a call** — fires when you initiate a call
+- **Joining a call** — fires when you join a call started by someone else
+- **Ending a call** — fires when a call ends
+
+## Adding a trigger
+
+<Steps>
+  <Step title="Open the Triggers tab">
+    Open **Settings** (cmd+,) and select the **Triggers** tab.
+  </Step>
+  <Step title="Choose an event">
+    Select the lifecycle event you want to respond to.
+  </Step>
+  <Step title="Add your script or command">
+    Enter the shell command or path to the script you want Tuple to run when that event fires.
+  </Step>
+</Steps>
+
+For full documentation, example scripts, and advanced configuration, visit [tuple.app/triggers](https://tuple.app/triggers).
+
+</Accordion>
+
+</AccordionGroup>

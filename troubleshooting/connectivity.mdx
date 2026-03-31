@@ -1,0 +1,148 @@
+---
+title: "Connectivity"
+description: "Fix network and firewall issues that prevent Tuple from connecting."
+---
+
+Tuple requires access to several external services to authenticate, establish calls, and relay media. If you're on a VPN or behind a strict firewall, you may see degraded performance or failed connections.
+
+## Required network access
+
+<Warning>
+  If your firewall blocks any of the following hosts or ports, Tuple will not function correctly. Work with your IT team to allowlist them.
+</Warning>
+
+### 1. Tuple API backend
+
+Tuple needs access to its API for authentication and to populate your contacts list.
+
+- `production.tuple.app`
+
+### 2. TURN relay servers
+
+When a direct peer-to-peer connection isn't possible, Tuple routes media through Cloudflare TURN servers. Allowlist [Cloudflare's current TURN IP addresses](https://developers.cloudflare.com/realtime/turn/faq/#i-need-to-allowlist-whitelist-cloudflare-realtime-turn-ip-addresses-which-ip-addresses-should-i-use).
+
+### 3. Signaling servers
+
+Tuple uses these hosts to initiate calls and sync availability status between clients.
+
+- `tuple-production.firebaseio.com`
+- `production.stream.tuple.app`
+- `securetoken.googleapis.com`
+- `www.googleapis.com`
+
+### 4. STUN servers
+
+Tuple uses STUN to negotiate direct peer-to-peer connections.
+
+- `stun.l.google.com`
+- `stun1.l.google.com`
+- `stun2.l.google.com`
+
+### 5. Background updates, logs, analytics, and crash reporting
+
+- `d32ifkf9k9ezcg.cloudfront.net`
+- `ingest.sentry.io`
+- `api.mixpanel.com`
+- `graphite-prod-10-prod-us-central-0.grafana.net`
+- `logs.us-east-1.amazonaws.com`
+
+### 6. Ports for peer-to-peer traffic
+
+Tuple uses WebRTC for peer-to-peer connections. The ports used are dynamic, but the following firewall rules ensure correct operation:
+
+**Minimum requirement:** TCP ports 80 and 443 must be open. Ensure all traffic (not just HTTPS) can pass over port 443.
+
+**Best experience:** In addition to the minimum, open UDP ports 1025–65535.
+
+**Explicit firewall rules for your IT team:**
+
+```
+443/tcp ALLOW Anywhere
+80/tcp ALLOW Anywhere
+53/udp ALLOW Anywhere
+443/tcp (v6) ALLOW Anywhere (v6)
+80/tcp (v6) ALLOW Anywhere (v6)
+53/udp (v6) ALLOW Anywhere (v6)
+
+53/udp ALLOW OUT Anywhere
+80/tcp ALLOW OUT Anywhere
+443/tcp ALLOW OUT Anywhere
+443/udp ALLOW OUT Anywhere
+53/udp (v6) ALLOW OUT Anywhere (v6)
+80/tcp (v6) ALLOW OUT Anywhere (v6)
+443/tcp (v6) ALLOW OUT Anywhere (v6)
+443/udp (v6) ALLOW OUT Anywhere (v6)
+```
+
+---
+
+## VPN and firewall-related lag
+
+Tuple calls are peer-to-peer, and some VPN configurations route traffic inefficiently. If you experience lag on a VPN, try the following:
+
+- Choose a VPN endpoint geographically close to both participants.
+- Ensure your VPN allows UDP traffic. If possible, configure the VPN to exclude Tuple's traffic entirely (split tunneling).
+- Configure your firewall to bypass SSL decryption for Tuple traffic to avoid unnecessary latency.
+- Allow a reasonable MTU (Maximum Transmission Unit) for video streaming.
+- Review any intelligent filtering software to confirm it isn't interfering with packet transmission.
+
+---
+
+## Step-by-step troubleshooting
+
+### Tuple is stuck on "Connecting..."
+
+Tuple can get stuck when connecting over a VPN or when firewall rules change. Work through these steps in order:
+
+<Steps>
+  <Step title="Check if your VPN settings changed">
+    If Tuple was working before, verify that no VPN configuration changes were made recently.
+  </Step>
+  <Step title="Update Tuple">
+    Confirm you're running the latest version. Click your avatar in Tuple and select **Check for updates**.
+  </Step>
+  <Step title="Verify API backend access">
+    Confirm that `production.tuple.app` is reachable from your network. Check with your IT team if you're unsure.
+  </Step>
+  <Step title="Restart your computer">
+    A restart can resolve issues with macOS system services that have entered a bad state independently of Tuple.
+  </Step>
+  <Step title="Send a process sample to support">
+    If the issue persists after restarting, open **Activity Monitor**, double-click the Tuple process, click **Sample** in the bottom left, and send the output to [support@tuple.app](mailto:support@tuple.app).
+  </Step>
+</Steps>
+
+### Connection is using TCP instead of UDP
+
+Tuple uses UDP for audio, video, and screen data whenever possible. If UDP is unavailable, Tuple falls back to TCP, which can cause degraded performance due to head-of-line blocking.
+
+<Steps>
+  <Step title="Check your firewall settings">
+    Restrictive firewalls—especially in corporate environments—often block UDP. Review the firewall rules above and work with your IT team to allow UDP traffic.
+  </Step>
+  <Step title="Switch networks">
+    Public hotspots and phone tethering frequently restrict UDP. Try a different network to see if performance improves.
+  </Step>
+  <Step title="Reduce bandwidth usage">
+    Disable your webcam or share only a portion of your screen to reduce bandwidth contention while on TCP.
+  </Step>
+  <Step title="Enable UPnP on your router">
+    If your router supports UPnP (Universal Plug and Play), enabling it can automatically allow UDP traffic through NAT. Check your router's admin interface.
+  </Step>
+</Steps>
+
+### Connection is using TURN instead of peer-to-peer
+
+TURN relay servers are Tuple's fallback when a direct connection between peers fails. TURN adds latency because all media passes through an intermediate server.
+
+<Steps>
+  <Step title="Check your firewall settings">
+    Firewall rules may be blocking the direct peer connection. Review the allowlist requirements above.
+  </Step>
+  <Step title="Switch networks">
+    Some networks block peer connections entirely. Try switching to a different network.
+  </Step>
+  <Step title="Enable UPnP on your router">
+    UPnP can help establish direct peer connections through NAT. Enable it in your router's settings if available.
+  </Step>
+</Steps>
